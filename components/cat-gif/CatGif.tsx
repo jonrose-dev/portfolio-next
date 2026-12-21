@@ -25,6 +25,10 @@ const CatGif = () => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     })
 
+    document.addEventListener("keydown", () => {
+      setCounter(5);
+    })
+
     const interval = setInterval(() => {
       setCounter(time => time > 0 ? time - 1 : 0);
     }, 1000)
@@ -39,7 +43,7 @@ const CatGif = () => {
   return (
     <div
       style={{ top, left }}
-      className={`absolute ${shouldShow ? "opacity-100 transition-opacity duration-[3s]" : "opacity-0 invisible"}`}
+      className={`absolute z-20 ${shouldShow ? "opacity-100 transition-opacity duration-[3s]" : "opacity-0 invisible"}`}
       aria-hidden="true"
     >
       <Image
