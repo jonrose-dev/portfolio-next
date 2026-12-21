@@ -7,6 +7,11 @@ const nextConfig = {
   // A stray pnpm-lock.yaml in the home directory would otherwise be detected as the root.
   turbopack: {
     root: __dirname,
+    rules: {
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+      },
+    },
   },
 };
 

@@ -63,7 +63,7 @@ const Home = () => {
               </Text>
               <Text size="md" className="mt-7">
                 My name is Jon Rose, and I&apos;m a player-coach engineering leader. I build
-                engineering organizations, grow strong leaders, and still ship production code.
+                engineering teams, grow strong leaders, and still ship production code.
               </Text>
             </div>
             <Image

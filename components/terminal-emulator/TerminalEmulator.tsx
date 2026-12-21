@@ -93,7 +93,7 @@ export const TerminalEmulator = () => {
       </div>
       {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut to focus the input; keyboard users reach the input and buttons directly */}
       <div
-        className="flex-1 min-h-0 overflow-y-auto mt-5 text-white cursor-text [color-scheme:dark]"
+        className="flex-1 min-h-0 overflow-y-auto mt-5 text-white cursor-text scheme-dark"
         ref={outputRef}
         onClick={onTerminalClick}
       >
@@ -135,7 +135,7 @@ export const TerminalEmulator = () => {
                   type="text"
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
-                  className="peer block w-full h-5 p-0 bg-transparent font-body text-base leading-5 text-green placeholder:text-[#b4b4b4] outline-none"
+                  className="peer block w-full h-5 p-0 bg-transparent font-body text-base leading-5 text-green placeholder:text-[#b4b4b4] outline-hidden"
                   placeholder="type here or pick below"
                   aria-label="Type a command"
                   autoComplete="off"
@@ -145,7 +145,7 @@ export const TerminalEmulator = () => {
                 {!value && (
                   <Text
                     as="span"
-                    className="absolute top-0 -left-[1ch] text-green peer-focus:hidden animate-[blink_1s_infinite]"
+                    className="absolute top-0 left-[-1ch] text-green peer-focus:hidden animate-[blink_1s_infinite]"
                   >
                     |
                   </Text>

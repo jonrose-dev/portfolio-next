@@ -1,35 +1,69 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-html,
-body {
-  padding: 0;
-  margin: 0;
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    Segoe UI,
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    Fira Sans,
-    Droid Sans,
-    Helvetica Neue,
-    sans-serif;
+@theme {
+  --font-*: initial;
+  --font-body:
+    ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, Liberation Mono, Courier New,
+    monospace;
+
+  --color-stop: rgb(255, 87, 80);
+  --color-slow: rgb(255, 191, 46);
+  --color-go: rgb(44, 207, 66);
+  --color-blue: rgb(0, 122, 204);
+  --color-black: rgb(43, 43, 43);
+  --color-green: rgb(44, 207, 66);
+
+  --shadow-emulator: 0px 0px 26px 3px rgba(0, 0, 0, 0.2);
+
+  @keyframes blink {
+    0% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/*
+  Base styles go in the base layer so Tailwind utilities can override them.
+  Unlayered CSS beats every layer in Tailwind v4 (e.g. `a { text-decoration: none }`
+  would win over `underline`).
+*/
+@layer base {
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      Segoe UI,
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      Fira Sans,
+      Droid Sans,
+      Helvetica Neue,
+      sans-serif;
+  }
 
-p {
-  font-family:
-    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono',
-    'Courier New', monospace;
-}
-* {
-  box-sizing: border-box;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  p {
+    font-family:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono',
+      'Courier New', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
 }

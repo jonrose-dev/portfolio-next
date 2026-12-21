@@ -7,7 +7,7 @@ type TerminalPromptProps = {
 };
 
 const className = {
-  arrow: 'w-0 h-0 border-t-[10px] border-solid border-transparent border-b-[10px] border-l-[12px]',
+  arrow: 'w-0 h-0 border-t-10 border-solid border-transparent border-b-10 border-l-12',
 };
 
 export const TerminalPrompt = ({ children, path }: TerminalPromptProps) => (
