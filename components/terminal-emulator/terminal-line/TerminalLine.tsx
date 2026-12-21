@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+'use client';
+
+import { useEffect, useState } from 'react';
 import { terminalLines } from '../terminalEmulator.utils';
 import { TerminalPrompt } from '../terminal-prompt';
 import { TerminalResults } from '../terminal-results';
@@ -7,7 +9,7 @@ import { Text } from '../../';
 type TerminalLineProps = {
   incrementActiveLine?: () => void;
   isActive: boolean;
-} & typeof terminalLines[number];
+} & (typeof terminalLines)[number];
 
 export const TerminalLine = ({
   path,
@@ -17,41 +19,35 @@ export const TerminalLine = ({
   incrementActiveLine,
 }: TerminalLineProps) => {
   const [inputToRender, setInputToRender] = useState('');
-  const [showResults, setShowResults] = useState(false);
-
-  const typeLine = useCallback(() => {
-    const randomVariability = Math.random() * 200 + 150;
-    const interval = setInterval(() => {
-      setInputToRender((current: string) => {
-        if (current !== input) {
-          return input.slice(0, current.length + 1);
-        }
-        clearInterval(interval);
-        return current;
-      });
-    }, randomVariability);
-    return interval;
-  }, [input]);
+  const showResults = inputToRender === input;
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
-    // Delay start
+    // Delay start, then type one character at a time
     const timeout = setTimeout(() => {
-      interval = typeLine();
+      const randomVariability = Math.random() * 200 + 150;
+      interval = setInterval(() => {
+        setInputToRender((current: string) => {
+          if (current !== input) {
+            return input.slice(0, current.length + 1);
+          }
+          clearInterval(interval);
+          return current;
+        });
+      }, randomVariability);
     }, 1500);
 
     return () => {
       clearTimeout(timeout);
       clearInterval(interval);
     };
-  }, [typeLine]);
+  }, [input]);
 
   useEffect(() => {
-    if (inputToRender === input) {
+    if (showResults) {
       incrementActiveLine?.();
-      setShowResults(true);
     }
-  }, [inputToRender, input, incrementActiveLine]);
+  }, [showResults, incrementActiveLine]);
 
   return (
     <div>

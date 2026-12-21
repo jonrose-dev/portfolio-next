@@ -1,4 +1,6 @@
-import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+'use client';
+
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Text } from '../text';
 import { TerminalLine } from './terminal-line';
@@ -25,9 +27,9 @@ export const TerminalEmulator = () => {
 
   const isIntroDone = isSkipped || currentLineIdx === terminalLines.length;
 
-  const incrementActiveLine = useCallback(() => {
+  const incrementActiveLine = () => {
     setCurrentLineIdx((currentLineIdx) => currentLineIdx + 1);
-  }, []);
+  };
 
   useEffect(() => {
     outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight });
@@ -80,13 +82,21 @@ export const TerminalEmulator = () => {
   };
 
   return (
-    <div className="flex flex-col w-[90vw] max-w-4xl bg-black px-3 py-2 h-[640px] sm:h-[500px] rounded-md shadow-emulator" role="group" aria-label="Interactive terminal">
+    <section
+      className="flex flex-col w-[90vw] max-w-4xl bg-black px-3 py-2 h-[640px] sm:h-[500px] rounded-md shadow-emulator"
+      aria-label="Interactive terminal"
+    >
       <div className="flex flex-none gap-x-1 h-[10px]" aria-hidden="true">
         <div className={className.btns({ color: 'bg-stop' })} />
         <div className={className.btns({ color: 'bg-slow' })} />
         <div className={className.btns({ color: 'bg-go' })} />
       </div>
-      <div className="flex-1 min-h-0 overflow-y-auto mt-5 text-white cursor-text [color-scheme:dark]" ref={outputRef} onClick={onTerminalClick}>
+      {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut to focus the input; keyboard users reach the input and buttons directly */}
+      <div
+        className="flex-1 min-h-0 overflow-y-auto mt-5 text-white cursor-text [color-scheme:dark]"
+        ref={outputRef}
+        onClick={onTerminalClick}
+      >
         <div role="log" aria-live="polite" aria-atomic="false">
           {!isCleared &&
             terminalLines.map(({ input, path, results }, index) => {
@@ -133,7 +143,10 @@ export const TerminalEmulator = () => {
                   spellCheck={false}
                 />
                 {!value && (
-                  <Text as="span" className="absolute top-0 -left-[1ch] text-green peer-focus:hidden animate-[blink_1s_infinite]">
+                  <Text
+                    as="span"
+                    className="absolute top-0 -left-[1ch] text-green peer-focus:hidden animate-[blink_1s_infinite]"
+                  >
                     |
                   </Text>
                 )}
@@ -154,6 +167,6 @@ export const TerminalEmulator = () => {
           </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 };

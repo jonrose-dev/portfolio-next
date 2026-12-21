@@ -21,7 +21,10 @@ export const GitLog = () => (
     <ol className="list-none p-0 m-0">
       {commits.map(({ title, date }, index) => (
         <li key={title} className={className.commit}>
-          <div className={`${className.line} bottom-0 ${index ? 'top-0' : 'top-2'}`} aria-hidden="true" />
+          <div
+            className={`${className.line} bottom-0 ${index ? 'top-0' : 'top-2'}`}
+            aria-hidden="true"
+          />
           <div className={`${className.dot} left-0 bg-[#0067b1]`} aria-hidden="true" />
           <Text className="font-bold">{title}</Text>
           <Text className={className.date}>{date}</Text>
@@ -40,7 +43,10 @@ export const GitLog = () => (
         >
           <path d="M10 0 C10 46 44 34 44 92" vectorEffect="non-scaling-stroke" />
         </svg>
-        <div className={`${className.dot} left-0 bg-[rgb(248,248,250)] border-4 border-[#0067b1]`} aria-hidden="true" />
+        <div
+          className={`${className.dot} left-0 bg-[rgb(248,248,250)] border-4 border-[#0067b1]`}
+          aria-hidden="true"
+        />
         <Text className="font-bold">Merge center into american-express</Text>
         <Text className={className.date}>April 2025, as Director of Engineering</Text>
       </li>

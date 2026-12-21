@@ -79,7 +79,9 @@ export type CommandLine = { path: string; input: string } & CommandOutput;
 const directories = ['Skills', 'My_Work'];
 
 const findDirectory = (name: string) =>
-  directories.find((directory) => directory.toLowerCase() === name.replace(/\/$/, '').toLowerCase());
+  directories.find(
+    (directory) => directory.toLowerCase() === name.replace(/\/$/, '').toLowerCase(),
+  );
 
 const listPath = (path: string) =>
   terminalLines.find((line) => line.path === path && line.input === 'ls')?.results ?? [];

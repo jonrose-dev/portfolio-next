@@ -32,5 +32,9 @@ export const Text = ({
   const Tag = as;
   const fontSize = className.sizeMap[size];
   const bold = isHeading(as) ? className.weight.bold : '';
-  return <Tag id={id} className={`font-body ${fontSize} ${bold} ${_className}`}>{children}</Tag>;
+  return (
+    <Tag id={id} className={`font-body ${fontSize} ${bold} ${_className}`}>
+      {children}
+    </Tag>
+  );
 };

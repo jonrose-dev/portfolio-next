@@ -1,26 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static export to out/, deployed to Firebase Hosting (cache headers live in firebase.json).
+  output: 'export',
   reactStrictMode: true,
-  swcMinify: true,
-  compiler: {
-    targets: {
-      esmodules: true,
-    },
+  reactCompiler: true,
+  // A stray pnpm-lock.yaml in the home directory would otherwise be detected as the root.
+  turbopack: {
+    root: __dirname,
   },
-  async headers() {
-    return [
-      {
-        source: '/:all*(svg|jpg|png|webp|gif|ico)',
-        locale: false,
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          }
-        ],
-      },
-    ]
-  },
-}
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;
