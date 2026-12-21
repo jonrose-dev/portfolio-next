@@ -1,34 +1,56 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# jonrose.dev
 
-## Getting Started
+My personal site. A single page built with Next.js and exported as static files to Firebase Hosting.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
+- [Next.js 16](https://nextjs.org/) (app router, Turbopack, static export) with React 19 and the React Compiler
+- TypeScript 7
+- Tailwind CSS 4
+- Oxlint for linting, Prettier for formatting
+- Firebase Hosting, deployed by GitHub Actions
+
+## Getting started
+
+Requires Node 24 (see `.nvmrc`) and pnpm 10 (pinned in `package.json` under `packageManager`).
+
+```sh
+nvm use
+pnpm install
+pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+| Command             | What it does                                       |
+| ------------------- | -------------------------------------------------- |
+| `pnpm dev`          | Start the dev server                               |
+| `pnpm build`        | Type check and write the static site to `out/`     |
+| `pnpm lint`         | Lint with Oxlint                                   |
+| `pnpm format`       | Format everything with Prettier                    |
+| `pnpm format:check` | Check formatting without changing files            |
+| `pnpm deploy`       | Build and deploy from your machine (see Deploying) |
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Project layout
 
-## Learn More
+- `app/` holds the page (`page.tsx`), the root layout and metadata (`layout.tsx`), the link preview image, `robots.ts` and `sitemap.ts`.
+- `components/` holds the terminal intro, the cat that appears when you stop moving the mouse, the git log timeline, and the shared `Text` and `Image` components.
+- `styles/globals.css` holds the Tailwind import, the theme (colors, fonts, shadows, animations) and base styles.
+- `public/` holds images and `resume.pdf`, served as is.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Every push to `main` deploys to the live site. The [deploy workflow](.github/workflows/deploy.yml) installs dependencies, lints, builds, and deploys `out/` to the `jonrosedev` Firebase project. A failed lint or build stops the deploy. You can also rerun it from the Actions tab.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+The workflow authenticates with a service account stored in the `FIREBASE_SERVICE_ACCOUNT_JONROSEDEV` repository secret. It was created with `firebase init hosting:github`; rerun that command to replace it.
 
-## Deploy on Vercel
+To deploy from your machine instead, log in once with `pnpm exec firebase login`, then run `pnpm deploy`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Hosting config
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`firebase.json` sets the response headers:
+
+- A Content Security Policy that only allows this domain. Inline scripts and styles are allowed because Next's static export uses inline scripts for page data. If you add anything loaded from another domain, such as analytics or fonts, add that domain to the policy.
+- Long-term caching only for `/_next/static/`, whose filenames change with their contents. Images and the PDF are cached for a day, since replacing them keeps the same filename.

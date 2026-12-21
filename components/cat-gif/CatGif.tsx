@@ -56,7 +56,7 @@ const CatGif = () => {
       aria-hidden="true"
     >
       <Image
-        src="/images/cat.gif"
+        src="/images/cat.webp"
         alt=""
         className="justify-self-center w-[221px] h-[153px]"
         height={153}

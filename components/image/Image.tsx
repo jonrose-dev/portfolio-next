@@ -4,20 +4,20 @@ type ImageProps = {
   height?: number;
   width?: number;
   className?: string;
-  srcSet?: string;
-  type?: string;
+  // Lazy by default; pass priority for images visible on first load
+  priority?: boolean;
 };
-export const Image = ({
-  alt,
-  src,
-  srcSet,
-  type = 'image/webp',
-  className,
-  height,
-  width,
-}: ImageProps) => (
+
+export const Image = ({ alt, src, className, height, width, priority = false }: ImageProps) => (
   <picture className={className}>
-    <source srcSet={srcSet ?? src} type={type} />
-    <img src={src} alt={alt} height={height} width={width} />
+    <img
+      src={src}
+      alt={alt}
+      height={height}
+      width={width}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
   </picture>
 );

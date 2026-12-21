@@ -72,6 +72,7 @@ const Home = () => {
               width={330}
               alt="cartoon version of me at a computer"
               className="hidden lg:block relative z-10 shrink-0 w-[330px] -mb-4"
+              priority
             />
           </div>
         </div>

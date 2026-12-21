@@ -70,7 +70,7 @@ export const suggestions = ['ls Skills', 'ls My_Work', 'whoami', 'cat cat.gif'];
 export type CommandOutput = {
   results: string[];
   message?: string;
-  image?: { src: string; alt: string; type: string; height: number; width: number };
+  image?: { src: string; alt: string; height: number; width: number };
 };
 
 export type CommandLine = { path: string; input: string } & CommandOutput;
@@ -111,9 +111,8 @@ export const runCommand = (input: string, path: string): CommandOutput & { nextP
         return {
           ...output,
           image: {
-            src: '/images/cat.gif',
+            src: '/images/cat.webp',
             alt: 'A black cat with its head tilted at a tap',
-            type: 'image/gif',
             height: 153,
             width: 221,
           },
