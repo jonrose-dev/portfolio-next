@@ -113,8 +113,8 @@ export const runCommand = (input: string, path: string): CommandOutput & { nextP
           image: {
             src: '/images/cat.webp',
             alt: 'A black cat with its head tilted at a tap',
-            height: 153,
-            width: 221,
+            height: 114,
+            width: 165,
           },
         };
       }

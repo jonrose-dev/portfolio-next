@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Image } from '../image';
 
-const MOUSE_X_OFFSET = 77;
-const MOUSE_Y_OFFSET = 55;
+const MOUSE_X_OFFSET = 57;
+const MOUSE_Y_OFFSET = 41;
 
 const CatGif = () => {
   const [scrollOffset, setScrollOffset] = useState(0);
@@ -58,9 +58,9 @@ const CatGif = () => {
       <Image
         src="/images/cat.webp"
         alt=""
-        className="justify-self-center w-[221px] h-[153px]"
-        height={153}
-        width={221}
+        className="justify-self-center w-[165px] h-[114px]"
+        height={114}
+        width={165}
       />
     </div>
   );

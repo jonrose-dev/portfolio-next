@@ -68,10 +68,10 @@ const Home = () => {
             </div>
             <Image
               src="/images/me.webp"
-              height={330}
-              width={330}
+              height={199}
+              width={199}
               alt="cartoon version of me at a computer"
-              className="hidden lg:block relative z-10 shrink-0 w-[330px] -mb-4"
+              className="hidden lg:block self-center shrink-0 w-[199px] pb-12"
               priority
             />
           </div>
