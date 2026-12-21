@@ -1,15 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { terminalLines } from '../terminalEmulator.utils';
+import { TerminalPrompt } from '../terminal-prompt';
+import { TerminalResults } from '../terminal-results';
 import { Text } from '../../';
 
 type TerminalLineProps = {
   incrementActiveLine?: () => void;
   isActive: boolean;
 } & typeof terminalLines[number];
-
-const className = {
-  arrow: 'w-0 h-0 border-t-[10px] border-solid border-transparent border-b-[10px] border-l-[12px]',
-};
 
 export const TerminalLine = ({
   path,
@@ -20,7 +18,6 @@ export const TerminalLine = ({
 }: TerminalLineProps) => {
   const [inputToRender, setInputToRender] = useState('');
   const [showResults, setShowResults] = useState(false);
-  const typingStarted = useRef(false);
 
   const typeLine = useCallback(() => {
     const randomVariability = Math.random() * 200 + 150;
@@ -33,17 +30,20 @@ export const TerminalLine = ({
         return current;
       });
     }, randomVariability);
+    return interval;
   }, [input]);
 
   useEffect(() => {
-    if (typingStarted.current) {
-      return;
-    }
-    typingStarted.current = true;
+    let interval: ReturnType<typeof setInterval>;
     // Delay start
-    setTimeout(() => {
-      typeLine();
+    const timeout = setTimeout(() => {
+      interval = typeLine();
     }, 1500);
+
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
   }, [typeLine]);
 
   useEffect(() => {
@@ -55,12 +55,7 @@ export const TerminalLine = ({
 
   return (
     <div>
-      <div className="flex">
-        <span className="flex w-fit bg-blue">
-          <div className={`border-l-black ${className.arrow}`} />
-          <Text>&nbsp;{path}</Text>
-          <div className={`bg-black ${className.arrow} border-l-blue`} />
-        </span>
+      <TerminalPrompt path={path}>
         <Text className="text-green">
           &nbsp;{inputToRender}
           {isActive && (
@@ -69,14 +64,8 @@ export const TerminalLine = ({
             </Text>
           )}
         </Text>
-      </div>
-      {showResults && (
-        <div className="grid grid-cols-2 sm:grid-cols-4">
-          {results.map((result) => (
-            <Text key={result}>{result}</Text>
-          ))}
-        </div>
-      )}
+      </TerminalPrompt>
+      {showResults && <TerminalResults results={results} />}
     </div>
   );
 };

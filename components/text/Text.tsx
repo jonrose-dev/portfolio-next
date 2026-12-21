@@ -12,7 +12,7 @@ const isHeading = (as: TextProps['as'] = 'p') => ['h1', 'h2', 'h3', 'h4', 'h5', 
 
 const className = {
   sizeMap: {
-    sm: 'text-base leading-5',
+    sm: 'text-[15px] leading-5 sm:text-base sm:leading-5',
     md: 'text-lg',
     lg: 'text-2xl sm:text-4xl',
     xl: 'text-4xl sm:text-6xl',

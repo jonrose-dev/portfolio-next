@@ -21,17 +21,6 @@ module.exports = {
         emulator: '0px 0px 26px 3px rgba(0,0,0,0.2)',
       },
       keyframes: {
-        appear: {
-          '0%': {
-            transform: 'scale(0)'
-          },
-          '80%': {
-            transform: 'scale(1.1)'
-          },
-          '100%': {
-            transform: 'scale(1)'
-          }
-        },
         blink: {
           '0%': {
             opacity: 0,
@@ -41,16 +30,6 @@ module.exports = {
           },
           '100%': {
             opacity: 0,
-          }
-        },
-        down: {
-          '0%': {
-            opacity: 0,
-            bottom: '40px'
-          },
-          '100%': {
-            opacity: 1,
-            bottom: '10px'
           }
         }
       }
