@@ -35,8 +35,11 @@ jobs:
       # Type checks, then writes the static export to out/
       - run: pnpm build
 
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      # Writes the service account to a temp file and sets GOOGLE_APPLICATION_CREDENTIALS
+      - uses: google-github-actions/auth@v3
         with:
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JONROSEDEV }}
-          projectId: jonrosedev
-          channelId: live
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JONROSEDEV }}
+
+      # Uses the firebase-tools pinned in pnpm-lock.yaml rather than installing the latest
+      # release on every run
+      - run: pnpm exec firebase deploy --only hosting --project jonrosedev --non-interactive
